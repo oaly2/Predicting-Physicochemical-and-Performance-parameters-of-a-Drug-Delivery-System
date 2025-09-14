@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import MinMaxScaler
@@ -17,6 +18,9 @@ labels = [
 ]
 
 # Define a function to prepare data for a specific label
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
 def prepare_data_for_label(df, label_column):
     # Drop rows where the target label has missing values
     df_cleaned = df.dropna(subset=[label_column])
@@ -25,16 +29,19 @@ def prepare_data_for_label(df, label_column):
     X = df_cleaned.drop(columns=labels)  # Drop all label columns
     y = df_cleaned[label_column]         # Select the specific label column as target
 
+    # Identify numerical columns and exclude 'Cholesterol'
+    numerical_columns = X.select_dtypes(include=['int64', 'float64']).columns
+    numerical_columns = numerical_columns.difference(['Cholesterol'])
+
     # Split into train and test sets
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
-    # Standardize features
+    # Standardize only numerical columns
     scaler = StandardScaler()
-    X_train = scaler.fit_transform(X_train)
-    X_test = scaler.transform(X_test)
+    X_train[numerical_columns] = scaler.fit_transform(X_train[numerical_columns])
+    X_test[numerical_columns] = scaler.transform(X_test[numerical_columns])
 
     return X_train, X_test, y_train, y_test
-
 
 results = []
 
@@ -53,52 +60,61 @@ for label in labels:
 
     # Calculate error metrics
     mae = mean_absolute_error(y_test, y_test_pred)
-    mse_train = mean_squared_error(y_train, y_train_pred)
-    mse_test = mean_squared_error(y_test, y_test_pred)
-    r2_test = r2_score(y_test, y_test_pred)
+    mse = mean_squared_error(y_train, y_train_pred)
+    mse = mean_squared_error(y_test, y_test_pred)
+    r2 = r2_score(y_test, y_test_pred)
 
     results.append({
         "Label": label,
         "Intercept": model.intercept_,
         "MAE": mae,
-        "Training MSE": mse_train,
-        "Testing MSE": mse_test,
-        "R^2 Score": r2_test
+        "MSE": mse,
+        "R^2 Score": r2
     })
 
     results_df = pd.DataFrame(results)
+    results_df.to_csv('Plots/Regression Results.csv', index=False)
 
+    # Get coefficients and sort by importance
+    coefficients = model.coef_
+    feature_importances = pd.DataFrame({
+        'Feature': X_train.columns,
+        'Importance': np.abs(coefficients)  # Use absolute values for importance
+    }).sort_values(by='Importance', ascending=False)
+
+    # Plot feature importances
+    plt.figure(figsize=(10, 6))
+    plt.barh(
+        feature_importances['Feature'],
+        feature_importances['Importance'],
+        color='skyblue',
+        edgecolor='k',
+        align='center'
+    )
+    plt.xlabel('Absolute Coefficient Value')
+    plt.ylabel('Features')
+    plt.title(f'Feature Importance for {label} (Linear Regression)')
+    plt.gca().invert_yaxis()  # Invert y-axis for better readability
+    plt.tight_layout()
+    plt.show()
+
+    # Plot residuals
     residuals = y_test - y_test_pred
     plt.scatter(y_test_pred, residuals, alpha=0.6, edgecolors="k")
     plt.axhline(y=0, color='r', linestyle='--', label='Zero Error')
     plt.xlabel("Predicted Values")
     plt.ylabel("Residuals")
-    plt.title(f"Residual Plot for {label}")
+    plt.title(f"Residual Plot for {label} (Linear Regression)")
     plt.legend()
     plt.show()
 
-
-    # Plot predictions vs actual values for training data
-    plt.figure(figsize=(12, 6))
-
-    # Training data plot
-    plt.subplot(1, 2, 1)
-    plt.scatter(y_train, y_train_pred, alpha=0.6, edgecolors="k", label="Predictions")
-    plt.plot([y_train.min(), y_train.max()], [y_train.min(), y_train.max()], 'r--', label="Perfect Fit")
-    plt.xlabel("Actual Values (Training)")
-    plt.ylabel("Predicted Values")
-    plt.title(f"Training Data: {label}")
-    plt.legend()
-
-    # Testing data plot
-    plt.subplot(1, 2, 2)
+    # Plot predictions vs actual values
     plt.scatter(y_test, y_test_pred, alpha=0.6, edgecolors="k", label="Predictions")
     plt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], 'r--', label="Perfect Fit")
-    plt.xlabel("Actual Values (Testing)")
+    plt.xlabel("Actual Values")
     plt.ylabel("Predicted Values")
-    plt.title(f"Testing Data: {label}")
+    plt.title(f"Predicted vs Actual Values for {label} (Linear Regression)")
     plt.legend()
 
-    # Show the plots
     plt.tight_layout()
     plt.show()

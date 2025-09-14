@@ -1,0 +1,5 @@
+Label,Model,Best Parameters,MAE,MSE,R^2 Score
+Drug loading (EE%),Ridge,"{'alpha': 50, 'max_iter': 50, 'tol': 0.001}",11.889134343892358,317.7457134609482,-0.008578281815580846
+Vesicular  Size (nm),Ridge,"{'alpha': 50, 'max_iter': 50, 'tol': 0.001}",181.42555029359434,76916.20906652347,0.3185336465551999
+Vesicles zeta potential (mV),Ridge,"{'alpha': 5, 'max_iter': 50, 'tol': 0.001}",9.549951198732481,153.05542626770207,0.4652588988657349
+Drug released percentage,Ridge,"{'alpha': 10, 'max_iter': 50, 'tol': 0.001}",6.700211650106767,78.8083586949036,0.881034948205277

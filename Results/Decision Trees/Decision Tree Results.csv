@@ -1,0 +1,5 @@
+Label,Best Parameters,MAE,MSE,RMSE,R^2 Score
+Drug loading (EE%),"{'max_depth': 5, 'max_features': None, 'min_samples_leaf': 1, 'min_samples_split': 5}",8.687993459439113,53.87739061270703,7.340121975328954,0.08451636433479393
+Vesicular  Size (nm),"{'max_depth': 10, 'max_features': None, 'min_samples_leaf': 3, 'min_samples_split': 2}",121.84345833333334,17148.75695607003,130.9532624873089,0.7143207869944059
+Vesicles zeta potential (mV),"{'max_depth': 5, 'max_features': 'sqrt', 'min_samples_leaf': 2, 'min_samples_split': 2}",7.586646480331262,39.7250304697205,6.302779582828555,0.5240971625700633
+Drug released percentage,"{'max_depth': 5, 'max_features': 'sqrt', 'min_samples_leaf': 1, 'min_samples_split': 2}",3.398613756613757,46.34357318691844,6.8076114156816,0.9480511858531293

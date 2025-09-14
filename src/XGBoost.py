@@ -67,10 +67,9 @@ for label in labels:
     y_test_pred = model.predict(X_test)
 
     # Calculate error metrics
-    mse_train = mean_squared_error(y_train, y_train_pred)
-    mse_test = mean_squared_error(y_test, y_test_pred)
-    mae_test = mean_absolute_error(y_test, y_test_pred)
-    r2_test = r2_score(y_test, y_test_pred)
+    mae = mean_absolute_error(y_test, y_test_pred)
+    mse = mean_squared_error(y_test, y_test_pred)
+    r2 = r2_score(y_test, y_test_pred)
 
     # Feature Importance
     feature_importances = pd.DataFrame({
@@ -78,16 +77,31 @@ for label in labels:
         'Importance': model.feature_importances_
     }).sort_values(by='Importance', ascending=False)
 
+    # Plot feature importances
+    plt.figure(figsize=(10, 6))
+    plt.barh(
+        feature_importances['Feature'],
+        feature_importances['Importance'],
+        color='skyblue',
+        edgecolor='k',
+        align='center'
+    )
+    plt.xlabel('Feature Importance Score')
+    plt.ylabel('Features')
+    plt.title(f'Feature Importance for {label} (XGBoost)')
+    plt.gca().invert_yaxis()  # Invert y-axis for better readability
+    plt.tight_layout()
+    plt.show()
+
     results.append({
         "Label": label,
         "Best Parameters": best_params,
-        "MAE": mae_test,
-        "Training MSE": mse_train,
-        "Testing MSE": mse_test,
-        "R^2 Score": r2_test
+        "MAE": mae,
+        "MSE": mse,
+        "R^2 Score": r2
     })
 
-    # Convert results to DataFrame and save
+    # Convert results to DataFrame
     results_df = pd.DataFrame(results)
 
     # Residual plot
@@ -101,26 +115,13 @@ for label in labels:
     plt.show()
 
     # Plot predictions vs actual values for training and testing data
-    plt.figure(figsize=(12, 6))
-
-    # Training data plot
-    plt.subplot(1, 2, 1)
-    plt.scatter(y_train, y_train_pred, alpha=0.6, edgecolors="k", label="Predictions")
-    plt.plot([y_train.min(), y_train.max()], [y_train.min(), y_train.max()], 'r--', label="Perfect Fit")
-    plt.xlabel("Actual Values (Training)")
-    plt.ylabel("Predicted Values")
-    plt.title(f"Training Data: {label} (XGBoost)")
-    plt.legend()
-
-    # Testing data plot
-    plt.subplot(1, 2, 2)
+    plt.figure(figsize=(6, 4))
     plt.scatter(y_test, y_test_pred, alpha=0.6, edgecolors="k", label="Predictions")
     plt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], 'r--', label="Perfect Fit")
     plt.xlabel("Actual Values (Testing)")
     plt.ylabel("Predicted Values")
-    plt.title(f"Testing Data: {label} (XGBoost)")
+    plt.title(f"Predicted vs Actual for {label} (XGBoost)")
     plt.legend()
 
-    # Show the plots
     plt.tight_layout()
     plt.show()

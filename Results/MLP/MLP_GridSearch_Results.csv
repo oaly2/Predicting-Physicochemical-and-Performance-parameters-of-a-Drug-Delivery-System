@@ -1,0 +1,5 @@
+Label,Best Params,MAE,MSE,R^2 Score
+Drug loading (EE%),"{'activation': 'tanh', 'alpha': 0.01, 'hidden_layer_sizes': (100,), 'learning_rate': 'constant', 'max_iter': 500, 'solver': 'sgd'}",8.591476332410908,272.1996983479216,0.13599242274528045
+Vesicular  Size (nm),"{'activation': 'relu', 'alpha': 0.001, 'hidden_layer_sizes': (100,), 'learning_rate': 'constant', 'max_iter': 500, 'solver': 'sgd'}",124.11836534723602,33526.69539346128,0.7029583864036201
+Vesicles zeta potential (mV),"{'activation': 'relu', 'alpha': 0.01, 'hidden_layer_sizes': (100, 100), 'learning_rate': 'constant', 'max_iter': 500, 'solver': 'adam'}",6.647681915416797,99.01593094560627,0.6540606939927815
+Drug released percentage,"{'activation': 'tanh', 'alpha': 0.01, 'hidden_layer_sizes': (100,), 'learning_rate': 'constant', 'max_iter': 500, 'solver': 'sgd'}",4.0913877827151,51.6795705850633,0.9219871737821297

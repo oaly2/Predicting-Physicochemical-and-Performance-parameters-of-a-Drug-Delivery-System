@@ -25,8 +25,8 @@ df['Drug MW (Dalton)'] = pd.to_numeric(df['Drug MW (Dalton)'], errors='coerce')
 # Select numeric columns excluding labels
 numeric_feature_cols = df.select_dtypes(include=[np.number]).columns.difference(labels)
 
-# Initialize the imputer 'Mean Strategy'
-imputer = SimpleImputer(strategy='mean')
+# Initialize the imputer 'Median Strategy'
+imputer = SimpleImputer(strategy='median')
 
 # Replace missing values in numeric columns with the mean
 df.loc[:, numeric_feature_cols] = imputer.fit_transform(df[numeric_feature_cols])
