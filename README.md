@@ -28,7 +28,7 @@ The goal is to provide a reproducible workflow for data preprocessing, model tra
 ## Setup 
 
 ```bash
-git clone https://github.com/Podzilla/order.git
+git clonehttps://github.com/oaly2/Predicting-Physicochemical-and-Performance-parameters-of-a-Drug-Delivery-System.git
 cd src
 pip install -r requirements.txt
 ```
