@@ -12,16 +12,21 @@ The goal is to provide a reproducible workflow for data preprocessing, model tra
 ├── Data/             # Raw and cleaned datasets
 │   ├── Drug Dataset.csv
 │   ├── Drug Dataset - Cleaned & Encoded.csv
-├── notebooks/        # Jupyter notebooks for exploration & experimentation (to be added)
-├── results/          # Model outputs, performance metrics, plots, and saved models
+│
+├── Notebooks/        # Jupyter notebooks for exploration & experimentation (to be added)
+│
+├── Results/          # Model outputs, performance metrics, plots, and saved models
 │   ├── Decision Trees
 │   ├── Linear Regression
 │   └── ...
+│
 ├── src/              # Source code for preprocessing, feature engineering, model training & evaluation
 │   ├── CorrelationMatrix.py
 │   ├── DecisionTree.py
 │   └── ...
+│
 ├── README.md         # Project documentation
+│
 └── requirements.txt  # Python dependencies
 ```
 
